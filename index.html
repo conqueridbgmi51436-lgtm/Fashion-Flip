@@ -1,0 +1,401 @@
+
+<!DOCTYPE html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fashion Flip | Designer Studio & Boutique</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:#f8f4ed;color:#30271f;font-family:'DM Sans',sans-serif}
+h1,h2,h3{font-family:'Playfair Display',serif}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-family:inherit}
+
+nav{
+position:fixed;top:0;width:100%;height:80px;padding:0 8%;
+display:flex;align-items:center;justify-content:space-between;
+background:#f8f4edee;z-index:100;backdrop-filter:blur(12px)
+}
+.logo{font-family:'Playfair Display';font-size:25px;font-weight:bold}
+.logo span{color:#b99a65}
+.nav-links{display:flex;gap:30px;list-style:none}
+.nav-links a{font-size:13px;text-transform:uppercase}
+.nav-links a:hover{color:#b99a65}
+.menu{display:none;background:none;border:0;font-size:28px}
+
+.hero{
+min-height:100vh;padding:130px 9% 70px;
+display:flex;align-items:center;color:white;
+background:linear-gradient(90deg,#201710c9,#20171025),
+url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1800') center/cover
+}
+.hero-content{max-width:650px;animation:up 1s}
+.hero small{color:#d9bd8c;letter-spacing:5px}
+.hero h1{font-size:clamp(45px,7vw,82px);line-height:1.15;margin:25px 0}
+.hero p{line-height:1.9;margin-bottom:30px;color:#eee}
+.btn{
+display:inline-block;background:#b99a65;color:white;padding:16px 28px;
+border:1px solid #b99a65;transition:.3s;font-size:12px;letter-spacing:1px
+}
+.btn:hover{background:transparent;transform:translateY(-4px)}
+.btn-outline{background:transparent;border-color:white;margin-left:10px}
+
+section{padding:100px 9%}
+.heading{text-align:center;margin-bottom:50px}
+.heading small{color:#b99a65;letter-spacing:4px}
+.heading h2{font-size:45px;margin-top:15px}
+.heading p{color:#81766a;margin-top:12px}
+
+.about{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about img{width:100%;height:480px;object-fit:cover}
+.about h2{font-size:45px;margin:20px 0}
+.about p{line-height:2;color:#81766a;margin-bottom:20px}
+
+.services{background:#fffdf9}
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.service{
+padding:45px 25px;text-align:center;border:1px solid #e9dfd0;
+transition:.4s
+}
+.service:hover{transform:translateY(-10px);border-color:#b99a65}
+.service .icon{font-size:35px;margin-bottom:20px}
+.service h3{font-size:24px;margin-bottom:15px}
+.service p{color:#81766a;line-height:1.8;font-size:14px}
+
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.gallery-item{height:390px;position:relative;overflow:hidden;cursor:pointer}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.gallery-item:hover img{transform:scale(1.1)}
+.gallery-item span{
+position:absolute;bottom:0;left:0;width:100%;padding:25px 15px;
+color:white;font-family:'Playfair Display';font-size:22px;
+background:linear-gradient(transparent,#000b)
+}
+
+.pickup{
+text-align:center;color:white;
+background:linear-gradient(#241c22bb,#241c22bb),
+url('https://images.unsplash.com/photo-1590736969955-71cc94901144?w=1800') center/cover
+}
+.pickup h2{font-size:48px;margin:20px 0}
+.pickup p{line-height:1.9;margin-bottom:30px}
+
+.contact{background:#fffdf9}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.contact-grid h2{font-size:38px;margin-bottom:20px}
+.contact-grid p{color:#81766a;line-height:2;margin:15px 0}
+.contact-form input,.contact-form textarea,.contact-form select{
+width:100%;padding:16px;margin-bottom:15px;
+border:1px solid #e5dac9;background:#f8f4ed;font:inherit
+}
+.contact-form textarea{height:130px}
+.contact-form button{width:100%}
+
+.call-modal,.image-modal{
+display:none;position:fixed;inset:0;background:#000d;
+z-index:500;justify-content:center;align-items:center;padding:20px
+}
+.call-modal.active,.image-modal.active{display:flex}
+.call-box{background:#f8f4ed;padding:45px;text-align:center;max-width:380px;width:100%;position:relative}
+.call-box h2{margin-bottom:15px}
+.close{position:absolute;right:15px;top:10px;font-size:30px;background:none;border:0}
+.modal-content{text-align:center}
+.modal-content img{max-width:100%;max-height:75vh}
+.modal-content h2{color:white;margin-top:15px}
+.modal-content .close{color:white}
+
+footer{background:#30271f;color:white;text-align:center;padding:40px}
+footer span{color:#b99a65}
+
+.reveal{opacity:0;transform:translateY(30px);transition:.8s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@keyframes up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+@media(max-width:800px){
+.menu{display:block}
+.nav-links{display:none;position:absolute;top:80px;left:0;width:100%;background:#f8f4ed;padding:25px;flex-direction:column;text-align:center}
+.nav-links.active{display:flex}
+.about,.contact-grid{grid-template-columns:1fr}
+.service-grid{grid-template-columns:1fr}
+.gallery-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:500px){
+section{padding:75px 6%}
+.gallery-grid{grid-template-columns:1fr}
+.gallery-item{height:400px}
+.hero{padding-left:6%;padding-right:6%}
+.hero h1{font-size:48px}
+.heading h2{font-size:36px}
+}
+</style>
+</head>
+
+<body>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://dkwdadfhtwdhetpngbmo.supabase.co/rest/v1/";
+const SUPABASE_KEY = "sb_publishable_HkX89T-0JbbHI62gvbiRpw_gmV84fnM";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+</script>
+
+
+<nav>
+<a href="#home" class="logo">FASHION <span>FLIP.</span></a>
+<button class="menu" id="menu">☰</button>
+<ul class="nav-links" id="nav">
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#gallery">Gallery</a></li>
+<li><a href="#contact">Enquiry</a></li>
+</ul>
+</nav>
+
+<header class="hero" id="home">
+<div class="hero-content">
+<small>ELEGANCE • STYLE • PERFECTION</small>
+<h1>Fashion Flip<br>Designer Studio<br>& Boutique</h1>
+<p>Discover the beauty of perfect fitting and timeless fashion. Designed with love, stitched with perfection.</p>
+<a href="#contact" class="btn">MAKE AN ENQUIRY</a>
+<a href="#gallery" class="btn btn-outline">EXPLORE GALLERY</a>
+</div>
+</header>
+
+<section class="about reveal" id="about">
+<div>
+<img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1000" alt="Boutique">
+</div>
+<div>
+<small style="color:#b99a65;letter-spacing:3px">ABOUT OUR STUDIO</small>
+<h2>Where Style Meets Elegance</h2>
+<p>Welcome to Fashion Flip Designer Studio & Boutique. We believe every outfit should reflect your personality and make you feel confident.</p>
+<p>From beautiful custom stitching to stylish boutique collections, we bring your fashion dreams to life.</p>
+<a href="#contact" class="btn">CONTACT US</a>
+</div>
+</section>
+
+<section class="services reveal" id="services">
+<div class="heading">
+<small>WHAT WE OFFER</small>
+<h2>Our Services</h2>
+<p>Beautiful designs, perfect fitting and personalized service.</p>
+</div>
+<div class="service-grid">
+<div class="service">
+<div class="icon">✂️</div>
+<h3>Stitching & Custom Fit</h3>
+<p>Personalized stitching and perfect fitting designed just for you.</p>
+</div>
+<div class="service">
+<div class="icon">👗</div>
+<h3>Designer Boutique</h3>
+<p>Explore elegant fashion styles and beautiful designer collections.</p>
+</div>
+<div class="service">
+<div class="icon">🛍️</div>
+<h3>Home Pickup & Delivery</h3>
+<p>Enjoy convenient home pickup and delivery for your orders.</p>
+</div>
+</div>
+</section>
+
+<section class="reveal" id="gallery">
+<div class="heading">
+<small>OUR CREATIONS</small>
+<h2>Gallery & Collection</h2>
+<p>Explore our beautiful designs.</p>
+</div>
+<div class="gallery-grid">
+<div class="gallery-item" data-name="Designer Collection">
+<img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=900" alt="Designer Collection">
+<span>Designer Collection</span>
+</div>
+<div class="gallery-item" data-name="Traditional Wear">
+<img src="https://images.unsplash.com/photo-1583391733956-6c78276477e0?w=900" alt="Traditional Wear">
+<span>Traditional Wear</span>
+</div>
+<div class="gallery-item" data-name="Elegant Fashion">
+<img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=900" alt="Elegant Fashion">
+<span>Elegant Fashion</span>
+</div>
+<div class="gallery-item" data-name="Boutique Style">
+<img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=900" alt="Boutique Style">
+<span>Boutique Style</span>
+</div>
+<div class="gallery-item" data-name="Modern Designs">
+<img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=900" alt="Modern Designs">
+<span>Modern Designs</span>
+</div>
+<div class="gallery-item" data-name="Premium Collection">
+<img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=900" alt="Premium Collection">
+<span>Premium Collection</span>
+</div>
+</div>
+</section>
+
+<div class="image-modal" id="imageModal">
+<div class="modal-content">
+<button class="close" id="closeImage">×</button>
+<img id="modalImg" src="" alt="">
+<h2 id="modalName"></h2>
+</div>
+</div>
+
+<section class="pickup reveal">
+<div class="heading">
+<small style="color:#e1c99e">YOUR CONVENIENCE</small>
+<h2>Fashion At Your Doorstep</h2>
+<p style="color:white">Enjoy convenient home pickup and delivery service.</p>
+<a href="#contact" class="btn">ENQUIRE NOW</a>
+</div>
+</section>
+
+<section class="contact reveal" id="contact">
+<div class="heading">
+<small>GET IN TOUCH</small>
+<h2>Let's Create Something Beautiful</h2>
+<p>Have a design in mind? Send us an enquiry.</p>
+</div>
+<div class="contact-grid">
+<div>
+<h2>Contact Us</h2>
+<p><b>Fashion Flip</b><br>Designer Studio & Boutique</p>
+<p>Stitching • Boutique • Home Pickup</p>
+<button class="btn" id="callButton">☎ CALL NOW</button>
+</div>
+<form class="contact-form" id="form">
+<input id="name" placeholder="Your Name" required>
+<input id="phone" type="tel" placeholder="Phone Number" required>
+<select id="service" required>
+<option value="">Select Service</option>
+<option>Stitching & Custom Fit</option>
+<option>Designer Boutique</option>
+<option>Home Pickup & Delivery</option>
+<option>Other Enquiry</option>
+</select>
+<textarea id="message" placeholder="Your Message"></textarea>
+<button class="btn" type="submit">SEND ENQUIRY VIA WHATSAPP</button>
+</form>
+</div>
+</section>
+
+<div class="call-modal" id="callModal">
+<div class="call-box">
+<button class="close" id="closeCall">×</button>
+<h2>Fashion Flip</h2>
+<p>Contact us for enquiries.</p>
+<h3 id="phoneDisplay"></h3>
+<br>
+<a id="callLink" class="btn">CALL NOW</a>
+</div>
+</div>
+
+<footer>
+<h2>FASHION <span>FLIP.</span></h2>
+<p>Designer Studio & Boutique</p>
+<p>Elegance in Every Stitch.</p>
+<p>© <span id="year"></span> Fashion Flip. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+// CHANGE THESE TWO NUMBERS
+const PHONE_NUMBER = "918939091010";
+const WHATSAPP_NUMBER = "918939091010";
+
+// MOBILE MENU
+document.getElementById("menu").onclick = () => {
+document.getElementById("nav").classList.toggle("active");
+};
+
+document.querySelectorAll(".nav-links a").forEach(a=>{
+a.onclick=()=>document.getElementById("nav").classList.remove("active");
+});
+
+// GALLERY POPUP
+const imageModal=document.getElementById("imageModal");
+
+document.querySelectorAll(".gallery-item").forEach(item=>{
+item.onclick=()=>{
+document.getElementById("modalImg").src=item.querySelector("img").src;
+document.getElementById("modalName").textContent=item.dataset.name;
+imageModal.classList.add("active");
+};
+});
+
+document.getElementById("closeImage").onclick=()=>imageModal.classList.remove("active");
+
+imageModal.onclick=e=>{
+if(e.target===imageModal)imageModal.classList.remove("active");
+};
+
+// CALL POPUP
+const callModal=document.getElementById("callModal");
+
+document.getElementById("callButton").onclick=()=>{
+if(!/^\d{10,15}$/.test(PHONE_NUMBER)){
+alert("Please add your phone number in the code.");
+return;
+}
+document.getElementById("phoneDisplay").textContent="+"+PHONE_NUMBER;
+document.getElementById("callLink").href="tel:+"+PHONE_NUMBER;
+callModal.classList.add("active");
+};
+
+document.getElementById("closeCall").onclick=()=>callModal.classList.remove("active");
+
+// WHATSAPP ENQUIRY
+document.getElementById("form").onsubmit=e=>{
+e.preventDefault();
+
+if(!/^\d{10,15}$/.test(WHATSAPP_NUMBER)){
+alert("Please add your WhatsApp number in the code.");
+return;
+}
+
+const text=
+"Hello Fashion Flip!\n\n"+
+"Name: "+document.getElementById("name").value+"\n"+
+"Phone: "+document.getElementById("phone").value+"\n"+
+"Service: "+document.getElementById("service").value+"\n"+
+"Message: "+document.getElementById("message").value;
+
+window.open("https://wa.me/"+918939091010+"?text="+encodeURIComponent(text),"_blank");
+};
+
+// SCROLL ANIMATION
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("visible");
+observer.unobserve(entry.target);
+}
+});
+},{threshold:.12});
+
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+
+// FOOTER YEAR
+document.getElementById("year").textContent=new Date().getFullYear();
+
+// ESCAPE
+document.addEventListener("keydown",e=>{
+if(e.key==="Escape"){
+imageModal.classList.remove("active");
+callModal.classList.remove("active");
+}
+});
+
+</script>
+</body>
+</html>
